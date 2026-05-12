@@ -1,0 +1,101 @@
+[pull]
+        # Refuse non-fast-forward pulls; protects history cleanliness.
+        ff = only
+
+[color]
+        # Auto-enable colorized output when the terminal supports it.
+        ui = auto
+
+[alias]
+        # git lol is a non-standard but highly useful alias - a prettier log view.
+
+        # Log with relative dates (e.g., "3 days ago").
+        lol = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+
+        # Log with absolute dates in YYYY-MM-DD format.
+        lold = log --graph --pretty=format:'%Cred%h%Creset %Cgreen(%cs)%C(yellow)%d%Creset %s %C(bold blue)<%an>%Creset' --abbrev-commit
+
+        # Trimmed graph view using built-in formatting.
+        lol2 = log --oneline --graph --decorate
+
+        # Show all refs with their tip commits highlighted.
+        lol3 = log --all --graph --decorate --oneline --simplify-by-decoration
+
+        # Short alias for status.
+        st = status
+
+        # Replace the last commit with an identical one stamped with current author/time.
+        touch = commit --amend --reset-author --no-edit
+
+        # Amend the previous commit, editing its message or contents.
+        amend = commit --amend
+
+        # Switch shortcuts.
+        swi = switch
+        swim = switch master
+
+        # Hard-reset HEAD to a ref, e.g.:
+        #   git hreset master
+        #   git hreset bitbucket/my-branch
+        hreset = reset --hard
+
+        # Branch list sorted by last commit date instead of name.
+        br = branch --sort=-committerdate
+
+        # Show only filenames that differ between commits.
+        df = diff --name-only
+
+        # Diff against the merge-base of the two refs.
+        diff-mb = diff --merge-base
+        df-mb = df --merge-base
+
+        # Interactive undo for files, index, or last commit.
+        # Usage: git undo [<path>...]
+        undo = "!f(){ ~/scripts/git/git_undo.sh "\"$@"\"; }; f"
+
+        # Squash commits down to the merge-base with a target branch.
+        # Usage: git squash [<branch> [<message>]] 
+        squash = "!f(){ ~/scripts/git/git_squash.sh "\"$@"\"; }; f"
+
+        # Compare line-level changes between two commit ranges.
+        rdiff = "!f(){ ~/scripts/git/git_rdiff.sh "\"$@"\"; }; f"
+
+        # Compare file names changed between two commit ranges.
+        rdf = "!f(){ ~/scripts/git/git_rdf.sh "\"$@"\"; }; f"
+
+        # List every tracked file for the supplied ref (defaults to HEAD).
+        ls = "!f(){ ~/scripts/git/git_ls.sh "\"$@"\"; }; f"
+
+        # Commit all tracked changes with an optional message.
+        save = "!f(){ ~/scripts/git/git_save.sh "\"$@"\"; }; f"
+
+        # Force-push the current branch (unless a branch is supplied).
+        fpush = "!f(){ ~/scripts/git/git_fpush.sh "\"$@"\"; }; f"
+
+        # Force-fetch and fast-forward the branch to the remote tip.
+        fpull = "!f(){ ~/scripts/git/git_fpull.sh "\"$@"\"; }; f"
+
+        # Pull the branch and refresh submodules recursively.
+        pullall = "!f(){ ~/scripts/git/git_pullall.sh "\"$@"\"; }; f"
+
+        # Force-pull the branch and refresh submodules recursively.
+        fpullall = "!f(){ ~/scripts/git/git_fpullall.sh "\"$@"\"; }; f"
+
+        vsdiff = difftool -t code
+
+# Use VSCode as a diff and merge tool
+# code -n opens a new session of Visual Studio Code instead of restoring the previous one
+
+[difftool "code"]
+        cmd = code -n --wait --diff $LOCAL $REMOTE
+
+[mergetool "code"]
+        cmd = code -n --wait $MERGES
+
+# Set VSCode as the default diff and merge tool
+
+[diff]
+        tool = code
+
+[merge]
+        tool = code
